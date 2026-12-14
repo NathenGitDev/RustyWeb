@@ -1,0 +1,11 @@
+[package]
+name = "rustyweb-renderer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+rustyweb-angle = { path = "../angle" }
+rustyweb-platform = { path = "../platform" }
+winit.workspace = true
