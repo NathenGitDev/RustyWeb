@@ -4,6 +4,7 @@ members = [
     "crates/platform",
     "crates/layout",
     "crates/angle",
+    "crates/renderer",
 ]
 
 [workspace.package]
