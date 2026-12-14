@@ -52,7 +52,7 @@ impl AngleRuntime {
 
     pub fn get_proc_address(&self, name: &CStr) -> Option<NonNull<c_void>> {
         let get_proc_address: Symbol<EglGetProcAddress> =
-            unsafe { self.egl.get(b"eglGetProcAddress\\0").ok()? };
+            unsafe { self.egl.get(b"eglGetProcAddress\0").ok()? };
 
         let address = unsafe { get_proc_address(name.as_ptr()) };
         NonNull::new(address.cast_mut())
