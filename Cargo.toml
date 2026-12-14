@@ -2,6 +2,8 @@
 resolver = "2"
 members = [
     "crates/platform",
+    "crates/layout",
+    "crates/angle",
 ]
 
 [workspace.package]
@@ -12,3 +14,5 @@ rust-version = "1.80"
 
 [workspace.dependencies]
 winit = { version = "0.30.13", default-features = false, features = ["rwh_06"] }
+taffy = "0.16.1"
+libloading = "0.8.9"
