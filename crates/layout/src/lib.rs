@@ -87,7 +87,7 @@ mod tests {
         let node = engine.create_leaf(TaffyStyle {
             size: LayoutSize {
                 width: Dimension::length(120.0),
-                height: Dimension::from_length(48.0),
+                height: Dimension::length(48.0),
             },
             ..Default::default()
         }).expect("leaf should be created");
