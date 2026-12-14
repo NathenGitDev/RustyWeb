@@ -38,16 +38,24 @@ impl AngleRuntime {
         &self.library_directory
     }
 
-    pub fn egl_symbol(&self, name: &CStr) -> Option<NonNull<c_void>> {
-        let symbol: Symbol<*mut c_void> =
-            unsafe { self.egl.get(name.to_bytes_with_nul()).ok()? };
-        NonNull::new(*symbol)
+    /// Loads an exported EGL function using the caller-provided ABI and signature.
+    ///
+    /// # Safety
+    /// T must be the exact function-pointer type, including its calling convention,
+    /// for the named EGL export. The caller must not invoke it after this runtime is dropped.
+    pub unsafe fn load_egl_function<T: Copy>(&self, name: &CStr) -> Result<T, libloading::Error> {
+        let symbol: Symbol<T> = unsafe { self.egl.get(name.to_bytes_with_nul())? };
+        Ok(*symbol)
     }
 
-    pub fn gles_symbol(&self, name: &CStr) -> Option<NonNull<c_void>> {
-        let symbol: Symbol<*mut c_void> =
-            unsafe { self.gles.get(name.to_bytes_with_nul()).ok()? };
-        NonNull::new(*symbol)
+    /// Loads an exported OpenGL ES function using the caller-provided ABI and signature.
+    ///
+    /// # Safety
+    /// T must be the exact function-pointer type, including its calling convention,
+    /// for the named GLES export. The caller must not invoke it after this runtime is dropped.
+    pub unsafe fn load_gles_function<T: Copy>(&self, name: &CStr) -> Result<T, libloading::Error> {
+        let symbol: Symbol<T> = unsafe { self.gles.get(name.to_bytes_with_nul())? };
+        Ok(*symbol)
     }
 
     pub fn get_proc_address(&self, name: &CStr) -> Option<NonNull<c_void>> {
