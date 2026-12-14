@@ -45,7 +45,7 @@ type DestroySurface = unsafe extern "system" fn(EglDisplay, EglSurface) -> EglBo
 type DestroyContext = unsafe extern "system" fn(EglDisplay, EglContextHandle) -> EglBoolean;
 type Terminate = unsafe extern "system" fn(EglDisplay) -> EglBoolean;
 type GetError = unsafe extern "system" fn() -> EglInt;
-type GlViewport = unsafe extern "system" fn(i32, i32, i32, i32);
+type GlViewport = unsafe extern "system" fn(i32, i32, i32, i32);\ntype GlClearColor = unsafe extern "system" fn(f32, f32, f32, f32);\ntype GlClear = unsafe extern "system" fn(u32);\nconst GL_COLOR_BUFFER_BIT: u32 = 0x0000_4000;
 
 struct EglApi {
     get_platform_display: GetPlatformDisplay,
@@ -225,7 +225,7 @@ impl AngleContext {
         Ok(())
     }
 
-    pub fn present(&self) -> Result<(), Box<dyn Error>> {
+    pub fn clear(&self, red: f32, green: f32, blue: f32, alpha: f32) -> Result<(), Box<dyn Error>> {\n        self.make_current()?;\n        unsafe {\n            (self.api.clear_color)(red, green, blue, alpha);\n            (self.api.clear)(GL_COLOR_BUFFER_BIT);\n        }\n        Ok(())\n    }\n\n    pub fn present(&self) -> Result<(), Box<dyn Error>> {
         if unsafe { (self.api.swap_buffers)(self.display, self.surface) } == EGL_FALSE {
             return Err(egl_error(&self.api, "eglSwapBuffers").into());
         }
