@@ -1,0 +1,9 @@
+[package]
+name = "rustyweb-layout"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+taffy.workspace = true
