@@ -1,0 +1,14 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/platform",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "BSD-3-Clause"
+rust-version = "1.80"
+
+[workspace.dependencies]
+winit = { version = "0.30.13", default-features = false, features = ["rwh_06"] }
