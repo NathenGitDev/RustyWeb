@@ -5,16 +5,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let first = layout.create_leaf(TaffyStyle {
         size: LayoutSize {
-            width: Dimension::from_length(160.0),
-            height: Dimension::from_length(80.0),
+            width: Dimension::length(160.0),
+            height: Dimension::length(80.0),
         },
         ..Default::default()
     })?;
 
     let second = layout.create_leaf(TaffyStyle {
         size: LayoutSize {
-            width: Dimension::from_length(220.0),
-            height: Dimension::from_length(80.0),
+            width: Dimension::length(220.0),
+            height: Dimension::length(80.0),
         },
         ..Default::default()
     })?;
@@ -24,8 +24,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             display: Display::Flex,
             flex_direction: FlexDirection::Row,
             size: LayoutSize {
-                width: Dimension::from_length(640.0),
-                height: Dimension::from_length(360.0),
+                width: Dimension::length(640.0),
+                height: Dimension::length(360.0),
             },
             ..Default::default()
         },
