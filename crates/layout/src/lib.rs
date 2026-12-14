@@ -4,9 +4,7 @@ use taffy::prelude::{AvailableSpace, Size, Style, TaffyTree};
 use taffy::tree::NodeId;
 
 pub use taffy::prelude::{
-    AlignContent, AlignItems, AlignSelf, Dimension, Display, FlexDirection, FlexWrap,
-    JustifyContent, LengthPercentage, LengthPercentageAuto, Position, Size as LayoutSize,
-    Style as TaffyStyle,
+    Dimension, Display, FlexDirection, Size as LayoutSize, Style as TaffyStyle,
 };
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -88,7 +86,7 @@ mod tests {
         let mut engine = LayoutEngine::new();
         let node = engine.create_leaf(TaffyStyle {
             size: LayoutSize {
-                width: Dimension::from_length(120.0),
+                width: Dimension::length(120.0),
                 height: Dimension::from_length(48.0),
             },
             ..Default::default()
