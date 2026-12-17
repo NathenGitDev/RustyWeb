@@ -32,7 +32,7 @@ const EGL_STENCIL_SIZE: EglInt = 0x3026;
 const EGL_OPENGL_ES_API: EglEnum = 0x30A0;
 const EGL_CONTEXT_CLIENT_VERSION: EglInt = 0x3098;
 
-type GetPlatformDisplay = unsafe extern "system" fn(EglEnum, *mut c_void, *const isize) -> EglDisplay;
+type GetPlatformDisplay = unsafe extern "system" fn(EglEnum, *mut c_void, *const EglInt) -> EglDisplay;
 type Initialize = unsafe extern "system" fn(EglDisplay, *mut EglInt, *mut EglInt) -> EglBoolean;
 type ChooseConfig = unsafe extern "system" fn(EglDisplay, *const EglInt, *mut EglConfig, EglInt, *mut EglInt) -> EglBoolean;
 type BindApi = unsafe extern "system" fn(EglEnum) -> EglBoolean;
@@ -125,9 +125,9 @@ impl AngleContext {
 
         let api = unsafe { EglApi::load(&runtime)? };
         let display_attributes = [
-            EGL_PLATFORM_ANGLE_TYPE_ANGLE as isize,
-            EGL_PLATFORM_ANGLE_TYPE_D3D11_ANGLE as isize,
-            EGL_NONE as isize,
+            EGL_PLATFORM_ANGLE_TYPE_ANGLE,
+            EGL_PLATFORM_ANGLE_TYPE_D3D11_ANGLE,
+            EGL_NONE,
         ];
         let display = unsafe {
             (api.get_platform_display)(
