@@ -7,11 +7,11 @@ use std::error::Error;
 use taffy::prelude::{AvailableSpace, Size, Style, TaffyTree};
 use taffy::tree::NodeId;
 
-pub use css::{ComputedLayoutStyle, CssDisplay, CssLength};
+pub use css::{ComputedLayoutStyle, CssDisplay, CssEdges, CssLength};
 pub use inline::{InlineFormatter, InlineFragment, InlineItem, LineBox};
 pub use text::{TextMeasureRequest, TextMeasurer};
 pub use taffy::prelude::{
-    Dimension, Display, FlexDirection, Size as LayoutSize, Style as TaffyStyle,
+    Dimension, Display, FlexDirection, FlexWrap, Size as LayoutSize, Style as TaffyStyle,
 };
 
 #[derive(Clone, Copy, Debug, PartialEq)]
