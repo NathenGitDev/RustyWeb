@@ -1,7 +1,9 @@
 use std::error::Error;
 use std::ffi::{c_void, CStr};
 use std::io;
+use std::marker::PhantomData;
 use std::ptr;
+use std::rc::Rc;
 
 use crate::AngleRuntime;
 
@@ -95,9 +97,9 @@ impl EglApi {
             destroy_context: unsafe { runtime.load_egl_function(c"eglDestroyContext")? },
             terminate: unsafe { runtime.load_egl_function(c"eglTerminate")? },
             get_error: unsafe { runtime.load_egl_function(c"eglGetError")? },
-            viewport: unsafe { resolve(runtime, c"glViewport")? },
-            clear_color: unsafe { resolve(runtime, c"glClearColor")? },
-            clear: unsafe { resolve(runtime, c"glClear")? },
+            viewport: unsafe { runtime.load_gles_function(c"glViewport")? },
+            clear_color: unsafe { runtime.load_gles_function(c"glClearColor")? },
+            clear: unsafe { runtime.load_gles_function(c"glClear")? },
         })
     }
 }
@@ -110,6 +112,7 @@ pub struct AngleContext {
     context: EglContextHandle,
     width: u32,
     height: u32,
+    _thread_bound: PhantomData<Rc<()>>,
 }
 
 impl AngleContext {
@@ -199,6 +202,7 @@ impl AngleContext {
             context,
             width: width.max(1),
             height: height.max(1),
+            _thread_bound: PhantomData,
         };
 
         if let Err(error) = result.make_current() {
