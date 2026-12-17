@@ -23,6 +23,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 }
                 window.request_redraw();
             }
+            PlatformEvent::ScaleFactorChanged { .. } => {
+                let size = window.inner_size();
+                if let Some(renderer) = renderer.as_mut() {
+                    if let Err(error) = renderer.resize(size.width, size.height) {
+                        eprintln!("DPI resize failed: {error}");
+                    }
+                }
+                window.request_redraw();
+            }
             PlatformEvent::RedrawRequested => {
                 if let Some(renderer) = renderer.as_ref() {
                     if let Err(error) = renderer.render() {
